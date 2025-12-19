@@ -1,26 +1,26 @@
 import { ColorModeContext, useMode } from './theme';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { useState } from 'react'; // Import useState
+import { useState } from 'react';
 import Topbar from "./scenes/global/Topbar";
 import Sidebar from "./scenes/global/Sidebar";
 import Dashboard from "./scenes/dashboard";
 import Team from './scenes/team';
 import Login from './scenes/login';
 import Signup from './scenes/signup';
-import Undangan from './scenes/undangan';
-import Form from "./scenes/form";
-import FAQ from "./scenes/faq";
-import BAP from './scenes/bap';
+import FormKeringananPBB from './scenes/pbbForm';
+import PilihKategori from './scenes/pilihKategori';
 import Calendar from "./scenes/calendar";
 import { useUser } from './userContext';
+import KanbanBoard from './scenes/kanban';
+import LaporanRekapitulasiTahunan from './scenes/laporan';
 
 function App() {
   const user = useUser();
   const location = useLocation();
   const [theme, colorMode] = useMode();
 
-  const [teamData, setTeamData] = useState([]); // Initialize with an empty array
+  const [teamData, setTeamData] = useState([]);
 
   const showShowBar = () => {
     const { pathname } = location;
@@ -46,11 +46,11 @@ function App() {
               <Route path="/team" element={<Team teamData={teamData} />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
-              <Route path="/form" element={<Form onSubmit={handleFormSubmit} />} />
-              <Route path="/faq" element={<FAQ />} />
               <Route path="/calendar" element={<Calendar />} />
-              <Route path="/bap" element={<BAP />} />
-              <Route path="/undangan" element={<Undangan />} />
+              <Route path="/pilihkategori" element={<PilihKategori />} />
+              <Route path="formpbb/:kategori" element={<FormKeringananPBB />} />
+              <Route path="/kanban" element={<KanbanBoard />} />
+              <Route path="/laporan" element={<LaporanRekapitulasiTahunan />} />
             </Routes>
           </main>
         </div>

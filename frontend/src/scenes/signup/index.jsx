@@ -26,7 +26,7 @@ const Signup = () => {
     }),
     onSubmit: async (values) => {
       try {
-        const response = await axios.post("http://localhost:3291/auth/signup", {
+        const response = await axios.post("https://api.siperjaka.cloud:3291/api/auth/signup/", {
           email: values.email,
           password: values.password,
         });

@@ -12,12 +12,12 @@ import {
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import LockIcon from "@mui/icons-material/Lock";
 import axios from "axios";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
 
 const Login = () => {
   // const [email, setEmail] = useState('');
   // const [password, setPassword] = useState('')
-
+  const navigate = useNavigate();
   const formik = useFormik({
     initialValues: {
       email: "",
@@ -29,14 +29,19 @@ const Login = () => {
     }),
     onSubmit: async (values) => {
       try {
-        const response = await axios.post("http://localhost:3291/auth/login", {
+        const response = await axios.post("https://api.siperjaka.cloud:3291/api/auth/login/", {
           email: values.email,
           password: values.password
         });
-
+        console.log("Login successful");
         const token = response.data.token;
+        localStorage.setItem('token', token);
+        const isLoggedIn = localStorage.getItem('token');
+        if (isLoggedIn) {
+          navigate("/");
+        }
       } catch {
-          console.error("Login failed:", error);
+          console.error("Login gagal, periksa kembali data anda:", error);
       }
     },
   });
@@ -105,19 +110,6 @@ const Login = () => {
             Login
           </Button>
         </form>
-        <Box mt={2}>
-        <Typography>
-            Don't have an account?{" "}
-            <Link
-              component={RouterLink}
-              to="/signup"
-              sx={{ marginLeft: "5px" }}
-              variant="body2"
-            >
-              Sign Up
-            </Link>
-          </Typography>
-        </Box>
       </Box>
     </Container>
   );

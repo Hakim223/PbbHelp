@@ -1,5 +1,3 @@
-// components/LoginLayout.jsx
-
 import React from "react";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { ColorModeContext, useMode } from "../theme";

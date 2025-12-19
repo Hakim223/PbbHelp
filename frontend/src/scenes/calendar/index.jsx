@@ -17,7 +17,7 @@ const Calendar = () => {
   useEffect(() => {
     async function fetchEvents() {
       try {
-        const response = await fetch("http://localhost:3291/api/events");
+        const response = await fetch("https://api.siperjaka.cloud:3291/api/events/");
         if (response.ok) {
           const events = await response.json();
           setCurrentEvents(events);
@@ -39,7 +39,7 @@ const Calendar = () => {
 
     if (title) {
       try {
-        const response = await fetch("http://localhost:3291/api/events", {
+        const response = await fetch("https://api.siperjaka.cloud:3291/api/events/", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -75,7 +75,7 @@ const Calendar = () => {
     if (window.confirm(`Are you sure you want to delete the event '${selected.event.title}`)) {
       try {
         const eventId = selected.event.extendedProps._id;
-        const response = await fetch(`http://localhost:3291/api/events/${eventId}`, {
+        const response = await fetch(`https://api.siperjaka.cloud:3291/api/events/${eventId}`, {
           method: "DELETE",
         });
 
@@ -92,7 +92,7 @@ const Calendar = () => {
 
   return (
     <Box m="20px">
-      <Header title="CALENDAR" subtitle="Full Calendar Interactive Page" />
+      <Header title="CALENDAR" />
 
       <Box display="flex" justifyContent="space-between">
         {/* CALENDAR SIDEBAR */}

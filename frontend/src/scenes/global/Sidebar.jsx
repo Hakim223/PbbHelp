@@ -8,10 +8,13 @@ import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import PeopleOutlinedIcon from "@mui/icons-material/PeopleOutlined";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
-import HelpOutlineOutlinedIcon from "@mui/icons-material/HelpOutlineOutlined";
+import CloudUploadIcon from '@mui/icons-material/CloudUploadOutlined';
 import MenuOutlinedIcon from "@mui/icons-material/MenuOutlined";
 import ArticleIcon from '@mui/icons-material/ArticleOutlined';
 import EmailIcon from '@mui/icons-material/EmailOutlined';
+import InputIcon from '@mui/icons-material/InputOutlined';
+import ViewKanbanIcon from '@mui/icons-material/ViewKanbanOutlined';
+import SummarizeOutlinedIcon from '@mui/icons-material/SummarizeOutlined';
 
 const Item = ({ title, to, icon, selected, setSelected }) => {
   const theme = useTheme();
@@ -34,8 +37,8 @@ const Item = ({ title, to, icon, selected, setSelected }) => {
 const Sidebar = () => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  const [selected, setSelected] = useState("Dashboard");
+  const [isCollapsed, setIsCollapsed] = useState(true);
+  const [selected, setSelected] = useState("");
 
   return (
     <Box
@@ -46,25 +49,24 @@ const Sidebar = () => {
         "& .pro-icon-wrapper": {
           backgroundColor: "transparent !important",
         },
-        "& .pro-inner-item": {
-          padding: "5px 35px 5px 20px !important",
-        },
         "& .pro-inner-item:hover": {
-          color: "#868dfb !important",
+          color: "black !important",
+          fontWeight: "bold !important",
+          backgroundColor: "#e0e0e0",
+          borderRadius: "9999px",     
         },
-        "& .pro-menu-item.active": {
-          color: "#6870fa !important",
+        "& .pro-menu-item.active .pro-inner-item": {
+          color: "#1DA1F2 !important",
         },
       }}
     >
-      <ProSidebar collapsed={isCollapsed}>
-        <Menu iconShape="square">
-          {/* LOGO AND MENU ICON */}
+      
+      <ProSidebar collapsed={isCollapsed} >
+        <Menu>
           <MenuItem
             onClick={() => setIsCollapsed(!isCollapsed)}
             icon={isCollapsed ? <MenuOutlinedIcon /> : undefined}
             style={{
-              margin: "10px 0 20px 0",
               color: colors.grey[100],
             }}
           >
@@ -76,7 +78,7 @@ const Sidebar = () => {
                 marginLeft="30px"
               >
                 <Typography variant="h3" color={colors.grey[100]}>
-                  SIPERJAK A
+                  SIPERJAKA
                 </Typography>
                 <IconButton onClick={() => setIsCollapsed(!isCollapsed)}>
                   <MenuOutlinedIcon />
@@ -107,49 +109,6 @@ const Sidebar = () => {
               selected={selected}
               setSelected={setSelected}
             />
-
-            <Typography
-              variant="h6"
-              color={colors.grey[300]}
-              sx={{ m: "15px 0 5px 20px" }}
-            >
-              Data
-            </Typography>
-            <Item
-              title="Petugas Pajak"
-              to="/team"
-              icon={<PeopleOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Item
-              title="Rekap BAP"
-              to="/bap"
-              icon={<ArticleIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Item
-              title="Surat Undangan"
-              to="/undangan"
-              icon={<EmailIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Typography
-              variant="h6"
-              color={colors.grey[300]}
-              sx={{ m: "15px 0 5px 20px" }}
-            >
-              Pages
-            </Typography>
-            <Item
-              title="Profile Form"
-              to="/form"
-              icon={<PersonOutlinedIcon />}
-              selected={selected}
-              setSelected={setSelected}
-            />
             <Item
               title="Calendar"
               to="/calendar"
@@ -158,9 +117,23 @@ const Sidebar = () => {
               setSelected={setSelected}
             />
             <Item
-              title="FAQ Page"
-              to="/faq"
-              icon={<HelpOutlineOutlinedIcon />}
+              title="Input Pengurangan PBB"
+              to="/PilihKategori"
+              icon={<InputIcon />}
+              selected={selected}
+              setSelected={setSelected}
+            />
+            <Item
+              title="Kanban"
+              to="/Kanban"
+              icon={<ViewKanbanIcon />}
+              selected={selected}
+              setSelected={setSelected}
+            />
+            <Item
+              title="Laporan"
+              to="/laporan"
+              icon={<SummarizeOutlinedIcon />}
               selected={selected}
               setSelected={setSelected}
             />

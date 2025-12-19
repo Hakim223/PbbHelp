@@ -12,7 +12,6 @@ html, body, #root, .app, .content {
 }
 
 .login-layout {
-  /* Add your custom styling for the login layout here */
   background-color: #f0f0f0;
   display: flex;
   align-items: center;
@@ -24,7 +23,6 @@ html, body, #root, .app, .content {
   width: 10px;
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
   background: #e0e0e0;
 }

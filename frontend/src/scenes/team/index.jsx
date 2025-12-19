@@ -1,4 +1,4 @@
-import { Box, Typography, useTheme } from "@mui/material";
+import { Box, Typography, useTheme, useMediaQuery } from "@mui/material";
 import { DataGrid } from "@mui/x-data-grid";
 import { tokens } from "../../theme";
 import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
@@ -10,9 +10,12 @@ import { mockDataTeam } from "./mockData";
 const Team = ({ teamData }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const columns = [
-    { field: "id", headerName: "ID" },
+    { field: "id", headerName: "ID",
+    maxWidth: 50,
+  },
     {
       field: "name",
       headerName: "Name",
@@ -71,7 +74,7 @@ const Team = ({ teamData }) => {
 
   return (
     <Box m="20px">
-      <Header title="TEAM" subtitle="Managing the Team Members" />
+      <Header title="PETUGAS PAJAK"  />
       <Box
         m="40px 0 0 0"
         height="75vh"
@@ -83,7 +86,7 @@ const Team = ({ teamData }) => {
             borderBottom: "none",
           },
           "& .name-column--cell": {
-            color: colors.greenAccent[300],
+            color: "black",
           },
           "& .MuiDataGrid-columnHeaders": {
             backgroundColor: colors.blueAccent[700],
@@ -101,7 +104,7 @@ const Team = ({ teamData }) => {
           },
         }}
       >
-        <DataGrid checkboxSelection rows={mockDataTeam} columns={columns} />
+        <DataGrid rows={mockDataTeam} columns={columns} />
       </Box>
     </Box>
   );
